@@ -1,0 +1,176 @@
+$ python -m iotdms -w workspace datasets
+iot
+[exit code 0]
+
+$ python -m iotdms -w workspace info -d iot
+dataset iot | backend sqlite | rows 99371 | devices 120 | latest version 1.2 | uncommitted changes: False
+time range: 2026-06-01 00:01:43 -> 2026-09-07 21:01:34
+columns: reading_id(int64), device_id(str), sensor_type(str), building(str), floor(int64), timestamp(datetime64[ns]), value(float64), unit(str), battery_pct(float64), status(str), is_anomaly(bool)
+size on disk (bytes): {'csv': 6705389, 'parquet': 2010605, 'sqlite': 23302144}
+sensors: {'co2': 20088, 'temperature': 20064, 'humidity': 20047, 'vibration': 19938, 'pressure': 19234} | status: {'OK': 96840, 'WARN': 2212, 'FAULT': 319} | anomalies: 1455
+           value  battery_pct      floor
+count  99371.000    99371.000  99371.000
+mean     341.541       72.381      3.020
+std      412.714       21.316      1.311
+min        0.500        3.300      1.000
+25%       19.290       59.200      2.000
+50%       44.600       77.400      3.000
+75%      742.643       89.400      4.000
+max     1082.230      100.000      5.000
+[exit code 0]
+
+$ python -m iotdms -w workspace use sqlite
+selected backend: sqlite
+[exit code 0]
+
+$ python -m iotdms -w workspace search --column device_id --value DEV-042 --limit 3
+ reading_id device_id sensor_type building  floor           timestamp  value unit  battery_pct status  is_anomaly
+        511   DEV-042    humidity        C      4 2026-06-01 11:05:21 51.684    %         99.4     OK       False
+        756   DEV-042    humidity        C      4 2026-06-01 16:01:25 48.569    %         98.7     OK       False
+        832   DEV-042    humidity        C      4 2026-06-01 17:31:24 43.849    %         99.3     OK       False
+(3 records)
+[exit code 0]
+
+$ python -m iotdms -w workspace filter --where sensor_type=co2 --where building=B --where "value>900" --sort-by value --desc --limit 5
+ reading_id device_id sensor_type building  floor           timestamp    value unit  battery_pct status  is_anomaly
+      88803   DEV-068         co2        B      2 2026-08-18 12:17:35 1062.701  ppm         77.5   WARN        True
+      80848   DEV-113         co2        B      1 2026-08-11 09:34:02 1041.693  ppm         24.1   WARN        True
+      61614   DEV-003         co2        B      4 2026-07-25 11:54:38 1027.043  ppm         85.5   WARN        True
+      68560   DEV-003         co2        B      4 2026-07-31 12:06:59 1004.234  ppm         83.6   WARN        True
+      79917   DEV-073         co2        B      4 2026-08-10 12:51:18  985.505  ppm         77.6   WARN        True
+... 12 records in total, showing first 5
+[exit code 0]
+
+$ python -m iotdms -w workspace -b parquet filter --where "timestamp>=2026-07-10" --where "timestamp<2026-07-11" --where sensor_type=temperature --limit 3
+ reading_id device_id sensor_type building  floor           timestamp  value unit  battery_pct status  is_anomaly
+      44012   DEV-031 temperature        B      5 2026-07-10 00:01:50 18.015    C         63.8     OK       False
+      44013   DEV-041 temperature        A      5 2026-07-10 00:03:47 18.807    C         88.9     OK       False
+      44024   DEV-101 temperature        C      1 2026-07-10 00:20:10 18.680    C         81.3     OK       False
+... 219 records in total, showing first 3
+[exit code 0]
+
+$ python -m iotdms -w workspace sort --by battery_pct --limit 3
+ reading_id device_id sensor_type building  floor           timestamp   value unit  battery_pct status  is_anomaly
+      99981   DEV-058         co2        A      1 2026-08-28 06:03:07 654.285  ppm          3.3  FAULT       False
+      99401   DEV-058         co2        A      1 2026-08-27 18:25:42 670.580  ppm          3.9  FAULT       False
+      99654   DEV-058         co2        A      1 2026-08-28 00:01:43 510.010  ppm          3.9  FAULT       False
+(3 records)
+[exit code 0]
+
+$ python -m iotdms -w workspace -b csv aggregate --group-by building sensor_type --agg value:mean --agg value:max --agg reading_id:count
+building sensor_type  value_mean  value_max  reading_id_count
+       A         co2     649.753   1019.283              6649
+       A    humidity      45.004     74.450              7563
+       A    pressure    1013.029   1029.312              4300
+       A temperature      20.982     30.287              5825
+       A   vibration       4.004      9.390              3423
+       B         co2     646.382   1062.701              5921
+       B    humidity      44.950     73.030              5004
+       B    pressure    1013.060   1028.562              8262
+       B temperature      20.984     30.068              5979
+       B   vibration       3.975     10.167              7588
+       C         co2     652.385   1082.230              7518
+       C    humidity      44.995     73.282              7480
+       C    pressure    1012.962   1029.188              6672
+       C temperature      21.001     30.145              8260
+       C   vibration       4.021      9.728              8927
+(15 records)
+[exit code 0]
+
+$ python -m iotdms -w workspace insert --set device_id=DEV-001 --set sensor_type=temperature --set building=A --set floor=2 --set timestamp="2026-09-20 12:00:00" --set value=22.4
+inserted record reading_id=1003021
+[exit code 0]
+
+$ python -m iotdms -w workspace insert --set device_id=DEV-001 --set sensor_type=temperature --set building=A --set floor=2 --set timestamp="2026-09-20 12:00:00" --set value=22.4
+error: record rejected: key already in dataset
+[exit code 2]
+
+$ python -m iotdms -w workspace insert --set device_id=DEV-001 --set sensor_type=temperature --set building=A --set floor=2 --set timestamp="2026-09-20 12:05:00" --set value=400
+error: record rejected: value outside physical range
+[exit code 2]
+
+$ python -m iotdms -w workspace update --where reading_id=5 --set status=WARN --set is_anomaly=true
+updated 1 records
+[exit code 0]
+
+$ python -m iotdms -w workspace search --column reading_id --value 5
+ reading_id device_id sensor_type building  floor           timestamp  value unit  battery_pct status  is_anomaly
+          5   DEV-056 temperature        A      3 2026-06-01 00:06:28  18.22    C         99.7   WARN        True
+(1 records)
+[exit code 0]
+
+$ python -m iotdms -w workspace delete --where reading_id=5
+deleted 1 records
+[exit code 0]
+
+$ python -m iotdms -w workspace export --where sensor_type=co2 --where "value>1000" --columns reading_id device_id value --out /tmp/iotdms_demo_export.json
+exported 17 records to /tmp/iotdms_demo_export.json
+[exit code 0]
+
+$ python -m iotdms -w workspace verify
+csv      rows=  99371 sha256=653667068ad10410...
+parquet  rows=  99371 sha256=653667068ad10410...
+sqlite   rows=  99371 sha256=653667068ad10410...
+CONSISTENT
+[exit code 0]
+
+$ python -m iotdms -w workspace version commit -m "demo: one record inserted, one deleted"
+created version 1.3 (id 5bdf877b) with 99371 records; changes: {'added': 1, 'removed': 1, 'modified': 0, 'columns_changed': {}}
+[exit code 0]
+
+$ python -m iotdms -w workspace version list
+1.0   e6e9cf7a 2026-12-18 21:24:06 UTC  records=  97285  +97285 -0 ~0  size=1888716B  Initial import of iot_raw.csv (validated, 4715 records rejected)
+1.1   f5bc9471 2026-12-18 21:24:08 UTC  records=  96454  +0 -831 ~309  size=1881682B  Corrections: readings with battery below 10 % escalated to FAULT; decommissioned device DEV-119 removed
+1.2   664118eb 2026-12-18 21:24:10 UTC  records=  99371  +2917 -0 ~0  size=1930350B  New data: first week of September appended (validated batch import)
+1.3   5bdf877b 2026-12-18 21:33:15 UTC  records=  99371  +1 -1 ~0  size=1938163B  demo: one record inserted, one deleted
+[exit code 0]
+
+$ python -m iotdms -w workspace version diff 1.0 1.2
+{
+  "from": "1.0",
+  "to": "1.2",
+  "records_from": 97285,
+  "records_to": 99371,
+  "records_delta": 2086,
+  "size_from": 1888716,
+  "size_to": 1930350,
+  "identical": false,
+  "added": 2917,
+  "removed": 831,
+  "modified": 309,
+  "columns_changed": {
+    "status": 309
+  }
+}
+[exit code 0]
+
+$ python -m iotdms -w workspace version restore 1.0
+restored; new version 1.4 created (97285 records)
+[exit code 0]
+
+$ python -m iotdms -w workspace version list
+1.0   e6e9cf7a 2026-12-18 21:24:06 UTC  records=  97285  +97285 -0 ~0  size=1888716B  Initial import of iot_raw.csv (validated, 4715 records rejected)
+1.1   f5bc9471 2026-12-18 21:24:08 UTC  records=  96454  +0 -831 ~309  size=1881682B  Corrections: readings with battery below 10 % escalated to FAULT; decommissioned device DEV-119 removed
+1.2   664118eb 2026-12-18 21:24:10 UTC  records=  99371  +2917 -0 ~0  size=1930350B  New data: first week of September appended (validated batch import)
+1.3   5bdf877b 2026-12-18 21:33:15 UTC  records=  99371  +1 -1 ~0  size=1938163B  demo: one record inserted, one deleted
+1.4   ddc1c1d3 2026-12-18 21:33:19 UTC  records=  97285  +832 -2918 ~309  size=1888716B  Restore of version 1.0
+[exit code 0]
+
+$ python -m iotdms -w workspace verify
+csv      rows=  97285 sha256=1cdb96a589f03566...
+parquet  rows=  97285 sha256=1cdb96a589f03566...
+sqlite   rows=  97285 sha256=1cdb96a589f03566...
+CONSISTENT
+[exit code 0]
+
+$ python -m iotdms -w workspace optimize drop-indexes
+{'sqlite_indexed': False, 'sqlite_size_bytes': 20529152}
+[exit code 0]
+
+$ python -m iotdms -w workspace optimize create-indexes
+{'sqlite_indexed': True, 'sqlite_size_bytes': 20529152}
+[exit code 0]
+
+$ python -m iotdms -w workspace filter --where sensor_type=co2 --where "value>>3"
+error: invalid value '>3' for column 'value'
+[exit code 2]

@@ -1,0 +1,197 @@
+{
+  "import": {
+    "write_seconds": {
+      "csv": 0.28,
+      "parquet": 0.067,
+      "sqlite": 0.634
+    },
+    "version": {
+      "version": "1.0",
+      "id": "e6e9cf7a",
+      "created_at": "2026-12-18 21:24:06 UTC",
+      "message": "Initial import of iot_raw.csv (validated, 4715 records rejected)",
+      "parent": null,
+      "records": 97285,
+      "size_bytes": 1888716,
+      "sha256": "1cdb96a589f035661bc734a48a563282ff9546a0b391626c70b3ac3ad92f452b",
+      "changes": {
+        "added": 97285,
+        "removed": 0,
+        "modified": 0,
+        "columns_changed": {}
+      },
+      "snapshot": "v1.0.parquet"
+    },
+    "total_seconds": 3.84
+  },
+  "v1.1": {
+    "updated": 309,
+    "deleted": 831,
+    "entry": {
+      "version": "1.1",
+      "id": "f5bc9471",
+      "created_at": "2026-12-18 21:24:08 UTC",
+      "message": "Corrections: readings with battery below 10 % escalated to FAULT; decommissioned device DEV-119 removed",
+      "parent": "1.0",
+      "records": 96454,
+      "size_bytes": 1881682,
+      "sha256": "402bd30ba1129fb8414028b7f8ac1a8aa12aa5290679879b5696ee780719dd72",
+      "changes": {
+        "added": 0,
+        "removed": 831,
+        "modified": 309,
+        "columns_changed": {
+          "status": 309
+        }
+      },
+      "snapshot": "v1.1.parquet"
+    }
+  },
+  "v1.2": {
+    "append": {
+      "inserted": 2917,
+      "rejected": 143,
+      "rejected_by_reason": {
+        "missing device_id": 17,
+        "missing value": 43,
+        "invalid timestamp": 11,
+        "value outside physical range": 13,
+        "exact duplicate record": 35,
+        "duplicate (device, sensor, timestamp) key": 24
+      }
+    },
+    "entry": {
+      "version": "1.2",
+      "id": "664118eb",
+      "created_at": "2026-12-18 21:24:10 UTC",
+      "message": "New data: first week of September appended (validated batch import)",
+      "parent": "1.1",
+      "records": 99371,
+      "size_bytes": 1930350,
+      "sha256": "b4eccdf04af6265ccbe8e2ebb24ae96e01945b9eccd14c08f12119ec7e2620a8",
+      "changes": {
+        "added": 2917,
+        "removed": 0,
+        "modified": 0,
+        "columns_changed": {}
+      },
+      "snapshot": "v1.2.parquet"
+    }
+  },
+  "versions": [
+    {
+      "version": "1.0",
+      "id": "e6e9cf7a",
+      "created_at": "2026-12-18 21:24:06 UTC",
+      "message": "Initial import of iot_raw.csv (validated, 4715 records rejected)",
+      "parent": null,
+      "records": 97285,
+      "size_bytes": 1888716,
+      "sha256": "1cdb96a589f035661bc734a48a563282ff9546a0b391626c70b3ac3ad92f452b",
+      "changes": {
+        "added": 97285,
+        "removed": 0,
+        "modified": 0,
+        "columns_changed": {}
+      },
+      "snapshot": "v1.0.parquet"
+    },
+    {
+      "version": "1.1",
+      "id": "f5bc9471",
+      "created_at": "2026-12-18 21:24:08 UTC",
+      "message": "Corrections: readings with battery below 10 % escalated to FAULT; decommissioned device DEV-119 removed",
+      "parent": "1.0",
+      "records": 96454,
+      "size_bytes": 1881682,
+      "sha256": "402bd30ba1129fb8414028b7f8ac1a8aa12aa5290679879b5696ee780719dd72",
+      "changes": {
+        "added": 0,
+        "removed": 831,
+        "modified": 309,
+        "columns_changed": {
+          "status": 309
+        }
+      },
+      "snapshot": "v1.1.parquet"
+    },
+    {
+      "version": "1.2",
+      "id": "664118eb",
+      "created_at": "2026-12-18 21:24:10 UTC",
+      "message": "New data: first week of September appended (validated batch import)",
+      "parent": "1.1",
+      "records": 99371,
+      "size_bytes": 1930350,
+      "sha256": "b4eccdf04af6265ccbe8e2ebb24ae96e01945b9eccd14c08f12119ec7e2620a8",
+      "changes": {
+        "added": 2917,
+        "removed": 0,
+        "modified": 0,
+        "columns_changed": {}
+      },
+      "snapshot": "v1.2.parquet"
+    }
+  ],
+  "compare_1.0_1.1": {
+    "from": "1.0",
+    "to": "1.1",
+    "records_from": 97285,
+    "records_to": 96454,
+    "records_delta": -831,
+    "size_from": 1888716,
+    "size_to": 1881682,
+    "identical": false,
+    "added": 0,
+    "removed": 831,
+    "modified": 309,
+    "columns_changed": {
+      "status": 309
+    }
+  },
+  "compare_1.1_1.2": {
+    "from": "1.1",
+    "to": "1.2",
+    "records_from": 96454,
+    "records_to": 99371,
+    "records_delta": 2917,
+    "size_from": 1881682,
+    "size_to": 1930350,
+    "identical": false,
+    "added": 2917,
+    "removed": 0,
+    "modified": 0,
+    "columns_changed": {}
+  },
+  "compare_1.0_1.2": {
+    "from": "1.0",
+    "to": "1.2",
+    "records_from": 97285,
+    "records_to": 99371,
+    "records_delta": 2086,
+    "size_from": 1888716,
+    "size_to": 1930350,
+    "identical": false,
+    "added": 2917,
+    "removed": 831,
+    "modified": 309,
+    "columns_changed": {
+      "status": 309
+    }
+  },
+  "verify": {
+    "csv": {
+      "rows": 99371,
+      "sha256": "b4eccdf04af6265ccbe8e2ebb24ae96e01945b9eccd14c08f12119ec7e2620a8"
+    },
+    "parquet": {
+      "rows": 99371,
+      "sha256": "b4eccdf04af6265ccbe8e2ebb24ae96e01945b9eccd14c08f12119ec7e2620a8"
+    },
+    "sqlite": {
+      "rows": 99371,
+      "sha256": "b4eccdf04af6265ccbe8e2ebb24ae96e01945b9eccd14c08f12119ec7e2620a8"
+    },
+    "consistent": true
+  }
+}

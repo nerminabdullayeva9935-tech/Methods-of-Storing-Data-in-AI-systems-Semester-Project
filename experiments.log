@@ -1,0 +1,14 @@
+dataset rows: 97285
+optimisation: sqlite_indexes
+optimisation: parquet_pushdown
+optimisation: parquet_compression
+optimisation: batch_insert
+== dataset size 25%: 24321 rows
+   csv      size=  1.64MB write=    71.5ms read=    33.8ms filter=    33.6ms agg=    22.1ms hash_ok=True
+   parquet  size=  0.51MB write=    23.3ms read=     8.9ms filter=     9.3ms agg=    15.1ms hash_ok=True
+   sqlite   size=  5.37MB write=   147.4ms read=    75.9ms filter=     4.1ms agg=     5.8ms hash_ok=True
+== dataset size 50%: 48642 rows
+   csv      size=  3.28MB write=   145.8ms read=    63.8ms filter=    65.0ms agg=    37.3ms hash_ok=True
+   parquet  size=  1.00MB write=    37.3ms read=    13.9ms filter=    15.2ms agg=    18.4ms hash_ok=True
+   sqlite   size= 10.63MB write=   295.3ms read=   147.1ms filter=     6.1ms agg=    10.7ms hash_ok=True
+== dataset size 100%: 97285 rows

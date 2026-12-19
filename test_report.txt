@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/claude/iot_dms
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.13.0
+collected 20 items
+
+tests/test_system.py ....................                                [100%]
+
+============================== slowest durations ===============================
+0.66s call     tests/test_system.py::test_previous_version_access_and_restore
+0.36s call     tests/test_system.py::test_cli_end_to_end
+0.31s call     tests/test_system.py::test_insert_update_delete[sqlite]
+0.27s setup    tests/test_system.py::test_import_correctness
+0.27s call     tests/test_system.py::test_insert_update_delete[csv]
+0.25s setup    tests/test_system.py::test_search_and_filter[sqlite]
+0.25s call     tests/test_system.py::test_insert_update_delete[parquet]
+0.24s setup    tests/test_system.py::test_export[parquet]
+0.23s setup    tests/test_system.py::test_insert_update_delete[sqlite]
+0.22s setup    tests/test_system.py::test_write_read_consistency
+0.22s setup    tests/test_system.py::test_append_rejects_conflicts
+0.21s setup    tests/test_system.py::test_sort_and_aggregate[parquet]
+0.21s setup    tests/test_system.py::test_sort_and_aggregate[csv]
+0.21s setup    tests/test_system.py::test_search_and_filter[parquet]
+0.21s setup    tests/test_system.py::test_export[csv]
+0.21s setup    tests/test_system.py::test_export[json]
+0.21s setup    tests/test_system.py::test_invalid_input_handling
+0.21s setup    tests/test_system.py::test_index_toggle_sqlite
+0.21s setup    tests/test_system.py::test_search_and_filter[csv]
+0.21s setup    tests/test_system.py::test_sort_and_aggregate[sqlite]
+0.21s setup    tests/test_system.py::test_insert_update_delete[parquet]
+0.20s setup    tests/test_system.py::test_previous_version_access_and_restore
+0.20s setup    tests/test_system.py::test_insert_update_delete[csv]
+0.15s call     tests/test_system.py::test_append_rejects_conflicts
+0.15s call     tests/test_system.py::test_write_read_consistency
+0.06s call     tests/test_system.py::test_invalid_input_handling
+0.05s call     tests/test_system.py::test_duplicate_and_missing_detection
+0.04s call     tests/test_system.py::test_search_and_filter[csv]
+0.04s call     tests/test_system.py::test_sort_and_aggregate[csv]
+0.04s call     tests/test_system.py::test_sort_and_aggregate[parquet]
+0.02s call     tests/test_system.py::test_sort_and_aggregate[sqlite]
+0.02s call     tests/test_system.py::test_index_toggle_sqlite
+0.02s call     tests/test_system.py::test_search_and_filter[sqlite]
+0.02s call     tests/test_system.py::test_import_correctness
+0.02s call     tests/test_system.py::test_search_and_filter[parquet]
+0.01s call     tests/test_system.py::test_export[parquet]
+0.01s call     tests/test_system.py::test_export[json]
+
+(23 durations < 0.005s hidden.  Use -vv to show these durations.)
+============================== 20 passed in 6.46s ==============================

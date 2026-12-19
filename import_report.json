@@ -1,0 +1,348 @@
+{
+  "rows_in": 102000,
+  "extra_columns_dropped": [],
+  "missing_before": {
+    "reading_id": 0,
+    "device_id": 305,
+    "sensor_type": 0,
+    "building": 0,
+    "floor": 0,
+    "timestamp": 0,
+    "value": 1522,
+    "unit": 0,
+    "battery_pct": 2550,
+    "status": 0,
+    "is_anomaly": 0
+  },
+  "standardised": {
+    "device_id_trimmed_or_uppercased": 2009,
+    "sensor_type_normalised": 8149,
+    "building_normalised": 3019,
+    "unit_label_normalised": 969,
+    "timestamp_formats_parsed": {
+      "iso": 71073,
+      "iso_t_z": 15240,
+      "eu_slash": 15332
+    },
+    "timestamp_converted_to_iso": 30572,
+    "fahrenheit_converted_to_celsius": 1189,
+    "battery_pct_imputed_with_device_median": 2475
+  },
+  "rejected_by_reason": {
+    "missing device_id": 305,
+    "missing value": 1518,
+    "invalid timestamp": 351,
+    "value outside physical range": 593,
+    "exact duplicate record": 1170,
+    "duplicate (device, sensor, timestamp) key": 778
+  },
+  "examples": {
+    "missing device_id": [
+      {
+        "reading_id": "52126",
+        "device_id": "",
+        "sensor_type": "Temperature",
+        "building": "A",
+        "floor": "3",
+        "timestamp": "17/07/2026 03:09:38",
+        "value": "19.597",
+        "unit": "C",
+        "battery_pct": "66.5",
+        "status": "OK",
+        "is_anomaly": "0"
+      },
+      {
+        "reading_id": "100090",
+        "device_id": "",
+        "sensor_type": "temperature",
+        "building": "A",
+        "floor": "2",
+        "timestamp": "2026-06-27 20:26:29",
+        "value": "19.223",
+        "unit": "C",
+        "battery_pct": "76.5",
+        "status": "OK",
+        "is_anomaly": "0"
+      },
+      {
+        "reading_id": "95839",
+        "device_id": "",
+        "sensor_type": "vibration",
+        "building": "A",
+        "floor": "3",
+        "timestamp": "2026-08-24 17:29:06",
+        "value": "4.164",
+        "unit": "mm/s",
+        "battery_pct": "41.1",
+        "status": "OK",
+        "is_anomaly": "0"
+      }
+    ],
+    "missing value": [
+      {
+        "reading_id": "58493",
+        "device_id": "DEV-028",
+        "sensor_type": "co2",
+        "building": "C",
+        "floor": "2",
+        "timestamp": "2026-07-22T18:05:52Z",
+        "value": "",
+        "unit": "ppm",
+        "battery_pct": "65.2",
+        "status": "OK",
+        "is_anomaly": "0"
+      },
+      {
+        "reading_id": "76278",
+        "device_id": "DEV-056",
+        "sensor_type": "temperature",
+        "building": "A",
+        "floor": "3",
+        "timestamp": "2026-08-07 07:03:27",
+        "value": "",
+        "unit": "C",
+        "battery_pct": "83.8",
+        "status": "OK",
+        "is_anomaly": "0"
+      },
+      {
+        "reading_id": "91552",
+        "device_id": "DEV-052",
+        "sensor_type": "humidity",
+        "building": "A",
+        "floor": "1",
+        "timestamp": "2026-08-20 22:36:17",
+        "value": "",
+        "unit": "%",
+        "battery_pct": "47.0",
+        "status": "OK",
+        "is_anomaly": "0"
+      }
+    ],
+    "invalid timestamp": [
+      {
+        "reading_id": "97814",
+        "device_id": "DEV-115",
+        "sensor_type": "vibration",
+        "building": "B",
+        "floor": "3",
+        "timestamp": "N/A",
+        "value": "4.251",
+        "unit": "mm/s",
+        "battery_pct": "10.6",
+        "status": "WARN",
+        "is_anomaly": "0"
+      },
+      {
+        "reading_id": "41505",
+        "device_id": "DEV-011",
+        "sensor_type": "temperature",
+        "building": "B",
+        "floor": "3",
+        "timestamp": "N/A",
+        "value": "20.951",
+        "unit": "c",
+        "battery_pct": "86.5",
+        "status": "OK",
+        "is_anomaly": "0"
+      },
+      {
+        "reading_id": "86516",
+        "device_id": "DEV-054",
+        "sensor_type": "pressure",
+        "building": "B",
+        "floor": "4",
+        "timestamp": "N/A",
+        "value": "1017.663",
+        "unit": "hPa",
+        "battery_pct": "21.0",
+        "status": "OK",
+        "is_anomaly": "0"
+      }
+    ],
+    "fahrenheit_converted_to_celsius": [
+      {
+        "raw_value": "72.765",
+        "raw_unit": "F",
+        "clean_value": 22.647,
+        "clean_unit": "C"
+      },
+      {
+        "raw_value": "72.577",
+        "raw_unit": "F",
+        "clean_value": 22.543,
+        "clean_unit": "C"
+      },
+      {
+        "raw_value": "65.224",
+        "raw_unit": "F",
+        "clean_value": 18.458,
+        "clean_unit": "C"
+      }
+    ],
+    "value outside physical range": [
+      {
+        "reading_id": "50498",
+        "device_id": "DEV-037",
+        "sensor_type": "humidity",
+        "building": "C",
+        "floor": "1",
+        "timestamp": "2026-07-15 17:02:34",
+        "value": "-999",
+        "unit": "%",
+        "battery_pct": "79.0",
+        "status": "OK",
+        "is_anomaly": "0"
+      },
+      {
+        "reading_id": "1301",
+        "device_id": "DEV-006",
+        "sensor_type": "temperature",
+        "building": "C",
+        "floor": "3",
+        "timestamp": "02/06/2026 04:30:57",
+        "value": "9999",
+        "unit": "C",
+        "battery_pct": "99.7",
+        "status": "OK",
+        "is_anomaly": "0"
+      },
+      {
+        "reading_id": "25090",
+        "device_id": "DEV-072",
+        "sensor_type": "humidity",
+        "building": "A",
+        "floor": "4",
+        "timestamp": "2026-06-23 09:15:14",
+        "value": "9999",
+        "unit": "%",
+        "battery_pct": "90.4",
+        "status": "OK",
+        "is_anomaly": "0"
+      }
+    ],
+    "battery_pct_imputed": [
+      {
+        "reading_id": "1009",
+        "device_id": "DEV-014",
+        "raw_battery": "",
+        "imputed_battery": 77.4
+      },
+      {
+        "reading_id": "36766",
+        "device_id": "DEV-002",
+        "raw_battery": "",
+        "imputed_battery": 67.5
+      },
+      {
+        "reading_id": "2696",
+        "device_id": "DEV-067",
+        "raw_battery": "",
+        "imputed_battery": 75.9
+      }
+    ],
+    "exact duplicate record": [
+      {
+        "reading_id": "6065",
+        "device_id": "DEV-021",
+        "sensor_type": "TEMP",
+        "building": "B",
+        "floor": "5",
+        "timestamp": "2026-06-06 09:52:50",
+        "value": "23.558",
+        "unit": "C",
+        "battery_pct": "96.7",
+        "status": "OK",
+        "is_anomaly": "0"
+      },
+      {
+        "reading_id": "90675",
+        "device_id": "DEV-118",
+        "sensor_type": "co2",
+        "building": "A",
+        "floor": "3",
+        "timestamp": "20/08/2026 04:53:24",
+        "value": "587.859",
+        "unit": "ppm",
+        "battery_pct": "26.7",
+        "status": "OK",
+        "is_anomaly": "0"
+      },
+      {
+        "reading_id": "68655",
+        "device_id": "DEV-055",
+        "sensor_type": "vibration",
+        "building": "B",
+        "floor": "4",
+        "timestamp": "2026-07-31 14:17:01",
+        "value": "4.94",
+        "unit": "mm/s",
+        "battery_pct": "78.7",
+        "status": "OK",
+        "is_anomaly": "0"
+      }
+    ],
+    "duplicate (device, sensor, timestamp) key": [
+      {
+        "reading_id": "100573",
+        "device_id": "DEV-086",
+        "sensor_type": "temperature",
+        "building": "C",
+        "floor": "2",
+        "timestamp": "2026-06-05 06:55:52",
+        "value": "21.876",
+        "unit": "C",
+        "battery_pct": "98.2",
+        "status": "OK",
+        "is_anomaly": "0"
+      },
+      {
+        "reading_id": "100788",
+        "device_id": "DEV-110",
+        "sensor_type": "vibration",
+        "building": "C",
+        "floor": "1",
+        "timestamp": "2026-07-15 06:49:14",
+        "value": "4.387",
+        "unit": "mm/s",
+        "battery_pct": "87.1",
+        "status": "OK",
+        "is_anomaly": "0"
+      },
+      {
+        "reading_id": "100509",
+        "device_id": "DEV-061",
+        "sensor_type": "temperature",
+        "building": "C",
+        "floor": "5",
+        "timestamp": "2026-06-02 17:08:56",
+        "value": "21.316",
+        "unit": "C",
+        "battery_pct": "98.2",
+        "status": "OK",
+        "is_anomaly": "0"
+      }
+    ]
+  },
+  "rows_out": 97285,
+  "rows_rejected": 4715,
+  "acceptance_rate": 0.9538,
+  "clean_missing_after": {
+    "reading_id": 0,
+    "device_id": 0,
+    "sensor_type": 0,
+    "building": 0,
+    "floor": 0,
+    "timestamp": 0,
+    "value": 0,
+    "unit": 0,
+    "battery_pct": 0,
+    "status": 0,
+    "is_anomaly": 0
+  },
+  "integrity_verified": {
+    "csv": true,
+    "parquet": true,
+    "sqlite": true
+  }
+}
